@@ -37,13 +37,21 @@ class LoveAlarmApp(App):
             background_color = (1, 0.2, 0.5, 1),
             color = (1, 1, 1, 1),font_size = 18, 
             background_normal = "", 
-            bold = True)
+            bold = True, 
+            size_hint = (0.8, 1),
+            size_hint_y = None,
+            pos_hint = {"center_x": 0.5,
+                        "height": 50})
         
         signup_button  = Button(
             text = "CREATE AN ACCOUNT", 
             background_color = (0.29, 0.0, 0.51, 1), 
             color = (1, 1, 1, 1), 
-            background_normal = "")
+            background_normal = "",
+            size_hint = (0.8, 1),
+            size_hint_y = None,
+            pos_hint = {"center_x": 0.5,
+                        "height": 50})
         
         footer = Label(
             text = "Love is closer than you think.",
