@@ -3,6 +3,8 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
 from kivy.uix.button import Button
 from kivy.core.window import Window
+from kivy.uix.anchorlayout import AnchorLayout
+
 
 Window.clearcolor = (0.13, 0.08, 0.17, 1)
 
