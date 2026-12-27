@@ -46,8 +46,16 @@ class LoginScreen(FloatLayout):
             password = True
         )
         
+        self.message_label = Label(
+            text = "",
+            color = (1, 0.4, 0.6, 1),
+            size_hint_y = None,
+            height = 35
+        )
+        
         login_layout.add_widget(self.username_field)
         login_layout.add_widget(self.password_field)
+        login_layout.add_widget(self.message_label)
         
         login_button = Button(
             text = "Log In"
@@ -74,4 +82,5 @@ class LoginScreen(FloatLayout):
         password = self.password_field.text
         
         result = self.validate_login(username, password)
+        self.message_label.text = result
         print(result)
