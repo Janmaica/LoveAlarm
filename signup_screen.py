@@ -194,16 +194,18 @@ class SignupScreen(FloatLayout):
         # FOOTER
         # ==============================
 
-        footer = Label(
+        self.signup_button = Button(
             text="Already have an account? [color=ff75ad]Log In[/color]",
-            markup=True,
-            font_size=sp(12),
-            color=(0.83, 0.77, 0.89, 1),
-            size_hint_y=None,
-            height=dp(38)
+            markup = True,
+            font_size = sp(12),
+            color = (0.83, 0.77, 0.89, 1),
+            size_hint_y = None,
+            height = dp(35),
+            background_normal = "", 
+            background_color = (0,0,0,0)
         )
 
-        registration_layout.add_widget(footer)
+        registration_layout.add_widget(self.signup_button)
 
         # ==============================
         # ADD WIDGETS
