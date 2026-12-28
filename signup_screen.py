@@ -226,3 +226,38 @@ class SignupScreen(FloatLayout):
     # REGISTRATION LOGIC
     # YOUR DEPARTMENT STARTS HERE
     # ==============================
+    
+    def validate_registration(self, fullname, username, email, password, confirm_password):
+        if fullname == "" and username == "" and email == "" and password == "" and confirm_password:
+            return "All fields are required."
+        elif fullname == "":
+            return "Fullname is required."
+        elif username == "":
+            return "Username is required."
+        elif email == "":
+            return "Email is required."
+        elif password == "":
+            return "Password is required."
+        elif confirm_password == "":
+            return "Please confirm your password."
+        else:
+            return "Ready for Registration"
+        
+    def register(self, instance):
+        fullname = self.fullname_field.text
+        username = self.username_field.text
+        email = self.email_address_field.text
+        password = self.password_field.text
+        confirm_password = self.confirm_password_field.text
+        
+        result = self.validate_registration(fullname, username, email, password, confirm_password)
+        self.message_label.text = result
+        
+        if result == "Ready for registration":
+            self.message_label.color = (0.35, 1, 0.65, 1)
+        else:
+            self.message_label.color = (1, 0.4, 0.6, 1)
+
+        print(result)
+        
+        
