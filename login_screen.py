@@ -158,16 +158,18 @@ class LoginScreen(FloatLayout):
         # FOOTER
         # ==============================
 
-        footer = Label(
+        self.signup_button = Button(
             text="Don't have an account? [color=ff75ad]Create one[/color]",
-            markup=True,
-            font_size=sp(12),
-            color=(0.83, 0.77, 0.89, 1),
-            size_hint_y=None,
-            height=dp(35)
+            markup = True,
+            font_size = sp(12),
+            color = (0.83, 0.77, 0.89, 1),
+            size_hint_y = None,
+            height = dp(35),
+            background_normal = "", 
+            background_color = (0,0,0,0)
         )
-
-        login_layout.add_widget(footer)
+        
+        login_layout.add_widget(self.signup_button)
 
         self.add_widget(login_layout)
 
