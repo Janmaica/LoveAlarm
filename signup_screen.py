@@ -8,7 +8,7 @@ from kivy.uix.button import Button
 from kivy.uix.scrollview import ScrollView
 from kivy.metrics import dp, sp
 from kivy.graphics import Color, RoundedRectangle
-
+    
 
 class SignupScreen(FloatLayout):
 
