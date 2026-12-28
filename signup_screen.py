@@ -29,4 +29,56 @@ class SignupScreen(FloatLayout):
             pos_hint = {"center_x": 0.5, "center_y": 0.47}
         )
         
+        title = Label(
+            text = "LOVE ALARM"
+        )
+        
+        self.fullname_field = TextInput(
+            text = "FULL NAME",
+            hint_text = "Enter your full name"
+        )
+        
+        self.username_field = TextInput (
+            text = "USERNAME",
+            hint_text = "Choose a username"
+        )
+        
+        self.email_address_field = TextInput(
+            text = "EMAIL ADDRESS",
+            hint_text = "Enter your email"
+        )
+        
+        self.password_field = TextInput(
+            text = "PASSWORD",
+            hint_text = "Create a password"
+        )
+        
+        self.confirm_password_field = TextInput(
+            text = "CONFIRM PASSWORD",
+            hint_text = "Re-enter your password"
+        )
+        
+        registration_layout.add_widget(self.fullname_field)
+        registration_layout.add_widget(self.username_field)
+        registration_layout.add_widget(self.email_address_field)
+        registration_layout.add_widget(self.password_field)
+        registration_layout.add_widget(self.confirm_password_field)
+        
+        create_account_button = Button(
+            text = "CREATE ACCOUNT"
+        )
+        
+        registration_layout.add_widget(create_account_button)
+        
+        footer = Label(
+            text="Already have an account? [color=ff75ad]Log In[/color]",
+            markup=True,
+            font_size=sp(12),
+            color=(0.83, 0.77, 0.89, 1),
+            size_hint_y=None,
+            height=dp(35)
+        )
+        
+        registration_layout.add_widget(footer)
+        
         self.add_widget(registration_layout)
