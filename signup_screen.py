@@ -188,24 +188,28 @@ class SignupScreen(FloatLayout):
             height=dp(53)
         )
 
+        self.create_account_button.bind(
+            on_release=self.register
+        )
+
         registration_layout.add_widget(self.create_account_button)
 
         # ==============================
         # FOOTER
         # ==============================
 
-        self.signup_button = Button(
+        self.login_button = Button(
             text="Already have an account? [color=ff75ad]Log In[/color]",
-            markup = True,
-            font_size = sp(12),
-            color = (0.83, 0.77, 0.89, 1),
-            size_hint_y = None,
-            height = dp(35),
-            background_normal = "", 
-            background_color = (0,0,0,0)
+            markup=True,
+            font_size=sp(12),
+            color=(0.83, 0.77, 0.89, 1),
+            size_hint_y=None,
+            height=dp(35),
+            background_normal="",
+            background_color=(0, 0, 0, 0)
         )
 
-        registration_layout.add_widget(self.signup_button)
+        registration_layout.add_widget(self.login_button)
 
         # ==============================
         # ADD WIDGETS
@@ -223,41 +227,59 @@ class SignupScreen(FloatLayout):
         self.card_background.size = instance.size
 
     # ==============================
-    # REGISTRATION LOGIC
-    # YOUR DEPARTMENT STARTS HERE
+    # REGISTRATION VALIDATION
     # ==============================
-    
-    def validate_registration(self, fullname, username, email, password, confirm_password):
-        if fullname == "" and username == "" and email == "" and password == "" and confirm_password:
+
+    def validate_registration(
+        self, fullname, username, email, password, confirm_password
+    ):
+
+        if not fullname.strip() or not username.strip() or not email.strip() or not password or not confirm_password:
             return "All fields are required."
-        elif fullname == "":
-            return "Fullname is required."
-        elif username == "":
+
+        elif not fullname.strip():
+            return "Full name is required."
+
+        elif not username.strip():
             return "Username is required."
-        elif email == "":
+
+        elif not email.strip():
             return "Email is required."
-        elif password == "":
+
+        elif not password:
             return "Password is required."
-        elif confirm_password == "":
+
+        elif not confirm_password:
             return "Please confirm your password."
+
         else:
             return "Ready for Registration"
-        
+
+    # ==============================
+    # REGISTER BUTTON FUNCTION
+    # ==============================
+
     def register(self, instance):
+
         fullname = self.fullname_field.text
         username = self.username_field.text
         email = self.email_address_field.text
         password = self.password_field.text
         confirm_password = self.confirm_password_field.text
-        
-        result = self.validate_registration(fullname, username, email, password, confirm_password)
+
+        result = self.validate_registration(
+            fullname,
+            username,
+            email,
+            password,
+            confirm_password
+        )
+
         self.message_label.text = result
-        
-        if result == "Ready for registration":
+
+        if result == "Ready for Registration":
             self.message_label.color = (0.35, 1, 0.65, 1)
         else:
             self.message_label.color = (1, 0.4, 0.6, 1)
 
         print(result)
-        
-        
