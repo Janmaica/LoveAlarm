@@ -20,10 +20,9 @@ class LoginScreen(FloatLayout):
 
         background = Image(
             source="assets/login_screen_bg.png",
-            allow_stretch=True,
-            keep_ratio=False,
             size_hint=(1, 1),
-            pos_hint={"x": 0, "y": 0}
+            pos_hint={"x": 0, "y": 0},
+            fit_mode="fill"
         )
 
         self.add_widget(background)
@@ -40,7 +39,6 @@ class LoginScreen(FloatLayout):
             pos_hint={"center_x": 0.5, "center_y": 0.47}
         )
 
-        # Translucent dark card background
         with login_layout.canvas.before:
             Color(0.075, 0.035, 0.12, 0.88)
             self.card_background = RoundedRectangle(
@@ -138,7 +136,7 @@ class LoginScreen(FloatLayout):
         # LOGIN BUTTON
         # ==============================
 
-        login_button = Button(
+        self.login_button = Button(
             text="[b]LOG IN[/b]",
             markup=True,
             font_size=sp(16),
@@ -150,25 +148,23 @@ class LoginScreen(FloatLayout):
             height=dp(55)
         )
 
-        login_button.bind(on_release=self.login)
-
-        login_layout.add_widget(login_button)
+        login_layout.add_widget(self.login_button)
 
         # ==============================
-        # FOOTER
+        # SIGNUP FOOTER
         # ==============================
 
         self.signup_button = Button(
             text="Don't have an account? [color=ff75ad]Create one[/color]",
-            markup = True,
-            font_size = sp(12),
-            color = (0.83, 0.77, 0.89, 1),
-            size_hint_y = None,
-            height = dp(35),
-            background_normal = "", 
-            background_color = (0,0,0,0)
+            markup=True,
+            font_size=sp(12),
+            color=(0.83, 0.77, 0.89, 1),
+            size_hint_y=None,
+            height=dp(35),
+            background_normal="",
+            background_color=(0, 0, 0, 0)
         )
-        
+
         login_layout.add_widget(self.signup_button)
 
         self.add_widget(login_layout)
@@ -182,33 +178,18 @@ class LoginScreen(FloatLayout):
         self.card_background.size = instance.size
 
     # ==============================
-    # YOUR VALIDATION LOGIC
+    # VALIDATION LOGIC
     # ==============================
 
     def validate_login(self, username, password):
-        if username == "" and password == "":
+
+        if username.strip() == "" and password == "":
             return "Both fields are required."
-        elif username == "":
+
+        elif username.strip() == "":
             return "Username is required."
+
         elif password == "":
             return "Password is required."
-        else:
-            return "Ready for authentication"
 
-    # ==============================
-    # LOGIN BUTTON ACTION
-    # ==============================
-
-    def login(self, instance):
-        username = self.username_field.text
-        password = self.password_field.text
-
-        result = self.validate_login(username, password)
-        self.message_label.text = result
-
-        if result == "Ready for authentication":
-            self.message_label.color = (0.35, 1, 0.65, 1)
-        else:
-            self.message_label.color = (1, 0.4, 0.6, 1)
-
-        print(result)
+        return "Ready for authentication"
