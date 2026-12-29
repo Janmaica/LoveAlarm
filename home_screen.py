@@ -23,3 +23,37 @@ class HomeScreen(FloatLayout):
             size_hint_y = None,
             height = dp(65)
         )
+        
+        welcome_layout = BoxLayout(
+            orientation = "vertical",
+            spacing = dp(3)
+        )
+        
+        welcome_label = Label(
+            text = "WELCOME BACK",
+            font_size = sp(10),
+            color = (0.75, 0.65, 0.82, 1),
+            halign = "left",
+            valign = "middle"
+        )
+        
+        username_label = Label(
+            text = "[b]Hello, Janmaica![/b]",
+            markup = True, 
+            font_size = sp(21),
+            color = (1, 0.75, 0.88, 1),
+            halign = "left",
+            valign = "middle"
+        )
+        
+        welcome_layout.add_widget(welcome_label)
+        welcome_layout.add_widget(username_label)
+        
+        profile = self.create_card(
+            "PROFILE",
+            (0.28, 0.15, 0.36, 1),
+            height = dp(50)
+        )
+        
+        header.add_widget(welcome_layout)
+        header.add_widget(profile)
