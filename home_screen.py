@@ -57,3 +57,16 @@ class HomeScreen(FloatLayout):
         
         header.add_widget(welcome_layout)
         header.add_widget(profile)
+        
+        main_layout.add_widget(header)
+        
+        #Love radar
+        radar_card = self.create_card(
+            "LOVE RADAR\nDiscover users around you.",
+            (0.30, 0.13, 0.38, 1),
+            height = dp(160)
+        )
+        
+        main_layout.add_widget(radar_card)
+        
+        #Love activity
